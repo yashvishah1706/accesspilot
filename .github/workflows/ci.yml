@@ -1,0 +1,15 @@
+name: ci
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: {dotnet-version: "8.0.x"}
+      - name: Tests (engine, agent, safe apply, HTTP API)
+        run: dotnet run -c Release --project tests
+      - name: One-million sign-in evaluation
+        run: |
+          dotnet run -c Release --project tests -- eval > /dev/null
+          python3 -c "import json;j=json.load(open('results.json'));a=j['analysis'];e=j['engine'];print(f\"::notice title=Evaluation::{a['found']} of {a['planted']} gaps found, {a['falsePositives']} false alarms, {e['decisionsPerSecondOneCore']} decisions/s, agent changed {j['agentAlone']['decisionsChangedByAgentAlone']} live decisions alone\")"
