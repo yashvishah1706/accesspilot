@@ -8,9 +8,9 @@
     "signIns": 1000000
   },
   "engine": {
-    "decisionsPerSecondOneCore": 1041701,
-    "p50_us": 0.47,
-    "p99_us": 1.92,
+    "decisionsPerSecondOneCore": 940529,
+    "p50_us": 0.44,
+    "p99_us": 5.46,
     "blockedSignIns": 95084
   },
   "analysis": {
@@ -165,7 +165,7 @@
       }
     }
   ],
-  "proposalSeconds": 8.8,
+  "proposalSeconds": 6.5,
   "agentAlone": {
     "results": {
       "staged": 7,

@@ -12,4 +12,4 @@ jobs:
       - name: One-million sign-in evaluation
         run: |
           dotnet run -c Release --project tests -- eval > /dev/null
-          python3 -c "import json;j=json.load(open('results.json'));a=j['analysis'];e=j['engine'];print(f\"::notice title=Evaluation::{a['found']} of {a['planted']} gaps found, {a['falsePositives']} false alarms, {e['decisionsPerSecondOneCore']} decisions/s, agent changed {j['agentAlone']['decisionsChangedByAgentAlone']} live decisions alone\")"
+          python3 -c "import json;j=json.load(open('tests/results.json'));a=j['analysis'];e=j['engine'];print(f\"::notice title=Evaluation::{a['found']} of {a['planted']} gaps found, {a['falsePositives']} false alarms, {e['decisionsPerSecondOneCore']} decisions/s, agent changed {j['agentAlone']['decisionsChangedByAgentAlone']} live decisions alone\")"
