@@ -1,0 +1,201 @@
+{
+  "tenant": {
+    "users": 5000,
+    "admins": 182,
+    "apps": 120,
+    "agents": 30,
+    "policies": 6,
+    "signIns": 1000000
+  },
+  "engine": {
+    "decisionsPerSecondOneCore": 1041701,
+    "p50_us": 0.47,
+    "p99_us": 1.92,
+    "blockedSignIns": 95084
+  },
+  "analysis": {
+    "planted": 11,
+    "found": 11,
+    "falsePositives": 0,
+    "cleanTenantFindings": 0,
+    "seconds": 0.2
+  },
+  "proposals": [
+    {
+      "Id": "pr-1",
+      "finding": "LegacyAuthNotBlocked",
+      "Verdict": "ReportOnlyFirst",
+      "Impact": {
+        "SignInsNewlyBlocked": 25766,
+        "SignInsNewlyMfa": 0,
+        "UsersNewlyBlocked": 4957,
+        "BreakGlassBlocked": 0,
+        "AgentSignInsNewlyBlocked": 0,
+        "DecisionsChanged": 25766
+      }
+    },
+    {
+      "Id": "pr-2",
+      "finding": "SensitiveAppWithoutMfa:app000",
+      "Verdict": "ReportOnlyFirst",
+      "Impact": {
+        "SignInsNewlyBlocked": 0,
+        "SignInsNewlyMfa": 7070,
+        "UsersNewlyBlocked": 0,
+        "BreakGlassBlocked": 0,
+        "AgentSignInsNewlyBlocked": 0,
+        "DecisionsChanged": 7832
+      }
+    },
+    {
+      "Id": "pr-3",
+      "finding": "SensitiveAppWithoutMfa:app006",
+      "Verdict": "ReportOnlyFirst",
+      "Impact": {
+        "SignInsNewlyBlocked": 0,
+        "SignInsNewlyMfa": 7037,
+        "UsersNewlyBlocked": 0,
+        "BreakGlassBlocked": 0,
+        "AgentSignInsNewlyBlocked": 0,
+        "DecisionsChanged": 7815
+      }
+    },
+    {
+      "Id": "pr-4",
+      "finding": "SensitiveAppWithoutMfa:app012",
+      "Verdict": "ReportOnlyFirst",
+      "Impact": {
+        "SignInsNewlyBlocked": 0,
+        "SignInsNewlyMfa": 7073,
+        "UsersNewlyBlocked": 0,
+        "BreakGlassBlocked": 0,
+        "AgentSignInsNewlyBlocked": 0,
+        "DecisionsChanged": 7896
+      }
+    },
+    {
+      "Id": "pr-5",
+      "finding": "AdminsWithoutMfa",
+      "Verdict": "ReportOnlyFirst",
+      "Impact": {
+        "SignInsNewlyBlocked": 0,
+        "SignInsNewlyMfa": 13914,
+        "UsersNewlyBlocked": 0,
+        "BreakGlassBlocked": 0,
+        "AgentSignInsNewlyBlocked": 0,
+        "DecisionsChanged": 15452
+      }
+    },
+    {
+      "Id": "pr-6",
+      "finding": "HighRiskNotEnforced",
+      "Verdict": "ReportOnlyFirst",
+      "Impact": {
+        "SignInsNewlyBlocked": 4432,
+        "SignInsNewlyMfa": 0,
+        "UsersNewlyBlocked": 2916,
+        "BreakGlassBlocked": 0,
+        "AgentSignInsNewlyBlocked": 0,
+        "DecisionsChanged": 4432
+      }
+    },
+    {
+      "Id": "pr-7",
+      "finding": "BreakGlassNotExcluded:p-geo",
+      "Verdict": "AutoApply",
+      "Impact": {
+        "SignInsNewlyBlocked": 0,
+        "SignInsNewlyMfa": 0,
+        "UsersNewlyBlocked": 0,
+        "BreakGlassBlocked": 0,
+        "AgentSignInsNewlyBlocked": 0,
+        "DecisionsChanged": 0
+      }
+    },
+    {
+      "Id": "pr-8",
+      "finding": "BroadExclusion:p-sensitive-mfa",
+      "Verdict": "NeedsReview",
+      "Impact": {
+        "SignInsNewlyBlocked": 0,
+        "SignInsNewlyMfa": 0,
+        "UsersNewlyBlocked": 0,
+        "BreakGlassBlocked": 0,
+        "AgentSignInsNewlyBlocked": 0,
+        "DecisionsChanged": 0
+      }
+    },
+    {
+      "Id": "pr-9",
+      "finding": "DuplicatePolicy:p-admin-mfa-copy",
+      "Verdict": "AutoApply",
+      "Impact": {
+        "SignInsNewlyBlocked": 0,
+        "SignInsNewlyMfa": 0,
+        "UsersNewlyBlocked": 0,
+        "BreakGlassBlocked": 0,
+        "AgentSignInsNewlyBlocked": 0,
+        "DecisionsChanged": 0
+      }
+    },
+    {
+      "Id": "pr-10",
+      "finding": "StaleReportOnly:p-pilot",
+      "Verdict": "AutoApply",
+      "Impact": {
+        "SignInsNewlyBlocked": 0,
+        "SignInsNewlyMfa": 0,
+        "UsersNewlyBlocked": 0,
+        "BreakGlassBlocked": 0,
+        "AgentSignInsNewlyBlocked": 0,
+        "DecisionsChanged": 0
+      }
+    },
+    {
+      "Id": "pr-11",
+      "finding": "AgentsUncovered",
+      "Verdict": "ReportOnlyFirst",
+      "Impact": {
+        "SignInsNewlyBlocked": 982,
+        "SignInsNewlyMfa": 0,
+        "UsersNewlyBlocked": 0,
+        "BreakGlassBlocked": 0,
+        "AgentSignInsNewlyBlocked": 982,
+        "DecisionsChanged": 982
+      }
+    }
+  ],
+  "proposalSeconds": 8.8,
+  "agentAlone": {
+    "results": {
+      "staged": 7,
+      "applied": 3,
+      "denied": 1
+    },
+    "decisionsChangedByAgentAlone": 0
+  },
+  "afterAdminApproval": {
+    "findingsLeft": [
+      "BroadExclusion:p-sensitive-mfa"
+    ],
+    "impact": {
+      "SignInsNewlyBlocked": 31058,
+      "SignInsNewlyMfa": 33521,
+      "UsersNewlyBlocked": 4981,
+      "BreakGlassBlocked": 0,
+      "AgentSignInsNewlyBlocked": 982,
+      "DecisionsChanged": 68434
+    },
+    "highRiskSignInsBlocked": {
+      "before": 505,
+      "after": 4937,
+      "total": 4937
+    },
+    "legacySignInsBlocked": {
+      "before": 2841,
+      "after": 28607,
+      "total": 28607
+    },
+    "auditIntact": true
+  }
+}
