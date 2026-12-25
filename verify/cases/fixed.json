@@ -1,0 +1,913 @@
+{
+  "directory": {
+    "referenced": [
+      {
+        "id": "u99999",
+        "exists": false,
+        "groups": []
+      }
+    ],
+    "groupSets": [
+      {
+        "groups": [
+          "admins",
+          "break-glass",
+          "hr"
+        ],
+        "count": 1
+      },
+      {
+        "groups": [
+          "admins",
+          "break-glass",
+          "it-ops"
+        ],
+        "count": 1
+      },
+      {
+        "groups": [
+          "support"
+        ],
+        "count": 563
+      },
+      {
+        "groups": [
+          "it-ops"
+        ],
+        "count": 452
+      },
+      {
+        "groups": [
+          "hr"
+        ],
+        "count": 562
+      },
+      {
+        "groups": [
+          "finance"
+        ],
+        "count": 537
+      },
+      {
+        "groups": [
+          "contractors",
+          "sales"
+        ],
+        "count": 54
+      },
+      {
+        "groups": [
+          "eng"
+        ],
+        "count": 555
+      },
+      {
+        "groups": [
+          "sales"
+        ],
+        "count": 570
+      },
+      {
+        "groups": [
+          "marketing"
+        ],
+        "count": 544
+      },
+      {
+        "groups": [
+          "contractors",
+          "eng"
+        ],
+        "count": 66
+      },
+      {
+        "groups": [
+          "contractors",
+          "hr"
+        ],
+        "count": 63
+      },
+      {
+        "groups": [
+          "legal"
+        ],
+        "count": 552
+      },
+      {
+        "groups": [
+          "admins",
+          "legal"
+        ],
+        "count": 9
+      },
+      {
+        "groups": [
+          "contractors",
+          "legal"
+        ],
+        "count": 49
+      },
+      {
+        "groups": [
+          "contractors",
+          "it-ops"
+        ],
+        "count": 57
+      },
+      {
+        "groups": [
+          "contractors",
+          "finance"
+        ],
+        "count": 76
+      },
+      {
+        "groups": [
+          "contractors",
+          "marketing"
+        ],
+        "count": 54
+      },
+      {
+        "groups": [
+          "contractors",
+          "support"
+        ],
+        "count": 64
+      },
+      {
+        "groups": [
+          "admins",
+          "hr"
+        ],
+        "count": 18
+      },
+      {
+        "groups": [
+          "admins",
+          "finance"
+        ],
+        "count": 14
+      },
+      {
+        "groups": [
+          "admins",
+          "it-ops"
+        ],
+        "count": 95
+      },
+      {
+        "groups": [
+          "admins",
+          "support"
+        ],
+        "count": 11
+      },
+      {
+        "groups": [
+          "admins",
+          "eng"
+        ],
+        "count": 10
+      },
+      {
+        "groups": [
+          "admins",
+          "sales"
+        ],
+        "count": 9
+      },
+      {
+        "groups": [
+          "admins",
+          "marketing"
+        ],
+        "count": 14
+      }
+    ],
+    "apps": [
+      {
+        "id": "app000",
+        "sensitive": true
+      },
+      {
+        "id": "app001",
+        "sensitive": false
+      },
+      {
+        "id": "app002",
+        "sensitive": false
+      },
+      {
+        "id": "app003",
+        "sensitive": false
+      },
+      {
+        "id": "app004",
+        "sensitive": false
+      },
+      {
+        "id": "app005",
+        "sensitive": false
+      },
+      {
+        "id": "app006",
+        "sensitive": true
+      },
+      {
+        "id": "app007",
+        "sensitive": false
+      },
+      {
+        "id": "app008",
+        "sensitive": false
+      },
+      {
+        "id": "app009",
+        "sensitive": false
+      },
+      {
+        "id": "app010",
+        "sensitive": false
+      },
+      {
+        "id": "app011",
+        "sensitive": false
+      },
+      {
+        "id": "app012",
+        "sensitive": true
+      },
+      {
+        "id": "app013",
+        "sensitive": false
+      },
+      {
+        "id": "app014",
+        "sensitive": false
+      },
+      {
+        "id": "app015",
+        "sensitive": false
+      },
+      {
+        "id": "app016",
+        "sensitive": false
+      },
+      {
+        "id": "app017",
+        "sensitive": false
+      },
+      {
+        "id": "app018",
+        "sensitive": true
+      },
+      {
+        "id": "app019",
+        "sensitive": false
+      },
+      {
+        "id": "app020",
+        "sensitive": false
+      },
+      {
+        "id": "app021",
+        "sensitive": false
+      },
+      {
+        "id": "app022",
+        "sensitive": false
+      },
+      {
+        "id": "app023",
+        "sensitive": false
+      },
+      {
+        "id": "app024",
+        "sensitive": true
+      },
+      {
+        "id": "app025",
+        "sensitive": false
+      },
+      {
+        "id": "app026",
+        "sensitive": false
+      },
+      {
+        "id": "app027",
+        "sensitive": false
+      },
+      {
+        "id": "app028",
+        "sensitive": false
+      },
+      {
+        "id": "app029",
+        "sensitive": false
+      },
+      {
+        "id": "app030",
+        "sensitive": true
+      },
+      {
+        "id": "app031",
+        "sensitive": false
+      },
+      {
+        "id": "app032",
+        "sensitive": false
+      },
+      {
+        "id": "app033",
+        "sensitive": false
+      },
+      {
+        "id": "app034",
+        "sensitive": false
+      },
+      {
+        "id": "app035",
+        "sensitive": false
+      },
+      {
+        "id": "app036",
+        "sensitive": true
+      },
+      {
+        "id": "app037",
+        "sensitive": false
+      },
+      {
+        "id": "app038",
+        "sensitive": false
+      },
+      {
+        "id": "app039",
+        "sensitive": false
+      },
+      {
+        "id": "app040",
+        "sensitive": false
+      },
+      {
+        "id": "app041",
+        "sensitive": false
+      },
+      {
+        "id": "app042",
+        "sensitive": true
+      },
+      {
+        "id": "app043",
+        "sensitive": false
+      },
+      {
+        "id": "app044",
+        "sensitive": false
+      },
+      {
+        "id": "app045",
+        "sensitive": false
+      },
+      {
+        "id": "app046",
+        "sensitive": false
+      },
+      {
+        "id": "app047",
+        "sensitive": false
+      },
+      {
+        "id": "app048",
+        "sensitive": true
+      },
+      {
+        "id": "app049",
+        "sensitive": false
+      },
+      {
+        "id": "app050",
+        "sensitive": false
+      },
+      {
+        "id": "app051",
+        "sensitive": false
+      },
+      {
+        "id": "app052",
+        "sensitive": false
+      },
+      {
+        "id": "app053",
+        "sensitive": false
+      },
+      {
+        "id": "app054",
+        "sensitive": true
+      },
+      {
+        "id": "app055",
+        "sensitive": false
+      },
+      {
+        "id": "app056",
+        "sensitive": false
+      },
+      {
+        "id": "app057",
+        "sensitive": false
+      },
+      {
+        "id": "app058",
+        "sensitive": false
+      },
+      {
+        "id": "app059",
+        "sensitive": false
+      },
+      {
+        "id": "app060",
+        "sensitive": true
+      },
+      {
+        "id": "app061",
+        "sensitive": false
+      },
+      {
+        "id": "app062",
+        "sensitive": false
+      },
+      {
+        "id": "app063",
+        "sensitive": false
+      },
+      {
+        "id": "app064",
+        "sensitive": false
+      },
+      {
+        "id": "app065",
+        "sensitive": false
+      },
+      {
+        "id": "app066",
+        "sensitive": true
+      },
+      {
+        "id": "app067",
+        "sensitive": false
+      },
+      {
+        "id": "app068",
+        "sensitive": false
+      },
+      {
+        "id": "app069",
+        "sensitive": false
+      },
+      {
+        "id": "app070",
+        "sensitive": false
+      },
+      {
+        "id": "app071",
+        "sensitive": false
+      },
+      {
+        "id": "app072",
+        "sensitive": true
+      },
+      {
+        "id": "app073",
+        "sensitive": false
+      },
+      {
+        "id": "app074",
+        "sensitive": false
+      },
+      {
+        "id": "app075",
+        "sensitive": false
+      },
+      {
+        "id": "app076",
+        "sensitive": false
+      },
+      {
+        "id": "app077",
+        "sensitive": false
+      },
+      {
+        "id": "app078",
+        "sensitive": true
+      },
+      {
+        "id": "app079",
+        "sensitive": false
+      },
+      {
+        "id": "app080",
+        "sensitive": false
+      },
+      {
+        "id": "app081",
+        "sensitive": false
+      },
+      {
+        "id": "app082",
+        "sensitive": false
+      },
+      {
+        "id": "app083",
+        "sensitive": false
+      },
+      {
+        "id": "app084",
+        "sensitive": true
+      },
+      {
+        "id": "app085",
+        "sensitive": false
+      },
+      {
+        "id": "app086",
+        "sensitive": false
+      },
+      {
+        "id": "app087",
+        "sensitive": false
+      },
+      {
+        "id": "app088",
+        "sensitive": false
+      },
+      {
+        "id": "app089",
+        "sensitive": false
+      },
+      {
+        "id": "app090",
+        "sensitive": true
+      },
+      {
+        "id": "app091",
+        "sensitive": false
+      },
+      {
+        "id": "app092",
+        "sensitive": false
+      },
+      {
+        "id": "app093",
+        "sensitive": false
+      },
+      {
+        "id": "app094",
+        "sensitive": false
+      },
+      {
+        "id": "app095",
+        "sensitive": false
+      },
+      {
+        "id": "app096",
+        "sensitive": true
+      },
+      {
+        "id": "app097",
+        "sensitive": false
+      },
+      {
+        "id": "app098",
+        "sensitive": false
+      },
+      {
+        "id": "app099",
+        "sensitive": false
+      },
+      {
+        "id": "app100",
+        "sensitive": false
+      },
+      {
+        "id": "app101",
+        "sensitive": false
+      },
+      {
+        "id": "app102",
+        "sensitive": true
+      },
+      {
+        "id": "app103",
+        "sensitive": false
+      },
+      {
+        "id": "app104",
+        "sensitive": false
+      },
+      {
+        "id": "app105",
+        "sensitive": false
+      },
+      {
+        "id": "app106",
+        "sensitive": false
+      },
+      {
+        "id": "app107",
+        "sensitive": false
+      },
+      {
+        "id": "app108",
+        "sensitive": true
+      },
+      {
+        "id": "app109",
+        "sensitive": false
+      },
+      {
+        "id": "app110",
+        "sensitive": false
+      },
+      {
+        "id": "app111",
+        "sensitive": false
+      },
+      {
+        "id": "app112",
+        "sensitive": false
+      },
+      {
+        "id": "app113",
+        "sensitive": false
+      },
+      {
+        "id": "app114",
+        "sensitive": true
+      },
+      {
+        "id": "app115",
+        "sensitive": false
+      },
+      {
+        "id": "app116",
+        "sensitive": false
+      },
+      {
+        "id": "app117",
+        "sensitive": false
+      },
+      {
+        "id": "app118",
+        "sensitive": false
+      },
+      {
+        "id": "app119",
+        "sensitive": false
+      }
+    ],
+    "countries": [
+      "CA",
+      "DE",
+      "GB",
+      "IN",
+      "US",
+      "OTHER"
+    ]
+  },
+  "policies": [
+    {
+      "id": "p-admin-mfa",
+      "state": "Enabled",
+      "grant": "RequireMfa",
+      "includeUsers": [
+        "group:admins"
+      ],
+      "excludeUsers": [
+        "group:break-glass",
+        "group:it-ops"
+      ],
+      "includeApps": [],
+      "excludeApps": [],
+      "clientApps": [],
+      "excludeCountries": [],
+      "minRisk": "None",
+      "appliesToAgents": false,
+      "appliesToUsers": true
+    },
+    {
+      "id": "p-sensitive-mfa",
+      "state": "Enabled",
+      "grant": "RequireMfa",
+      "includeUsers": [],
+      "excludeUsers": [
+        "group:break-glass",
+        "group:contractors"
+      ],
+      "includeApps": [
+        "app018",
+        "app024",
+        "app030",
+        "app036",
+        "app042",
+        "app048",
+        "app054",
+        "app060",
+        "app066",
+        "app072",
+        "app078",
+        "app084",
+        "app090",
+        "app096",
+        "app102",
+        "app108",
+        "app114"
+      ],
+      "excludeApps": [],
+      "clientApps": [],
+      "excludeCountries": [],
+      "minRisk": "None",
+      "appliesToAgents": false,
+      "appliesToUsers": true
+    },
+    {
+      "id": "p-high-risk",
+      "state": "Enabled",
+      "grant": "Block",
+      "includeUsers": [],
+      "excludeUsers": [
+        "group:break-glass"
+      ],
+      "includeApps": [],
+      "excludeApps": [],
+      "clientApps": [],
+      "excludeCountries": [],
+      "minRisk": "High",
+      "appliesToAgents": false,
+      "appliesToUsers": true
+    },
+    {
+      "id": "p-geo",
+      "state": "Enabled",
+      "grant": "Block",
+      "includeUsers": [],
+      "excludeUsers": [
+        "group:break-glass"
+      ],
+      "includeApps": [],
+      "excludeApps": [],
+      "clientApps": [],
+      "excludeCountries": [
+        "US"
+      ],
+      "minRisk": "None",
+      "appliesToAgents": false,
+      "appliesToUsers": true
+    },
+    {
+      "id": "p-admin-mfa-copy",
+      "state": "Disabled",
+      "grant": "RequireMfa",
+      "includeUsers": [
+        "group:admins"
+      ],
+      "excludeUsers": [
+        "group:break-glass",
+        "group:it-ops"
+      ],
+      "includeApps": [],
+      "excludeApps": [],
+      "clientApps": [],
+      "excludeCountries": [],
+      "minRisk": "None",
+      "appliesToAgents": false,
+      "appliesToUsers": true
+    },
+    {
+      "id": "p-pilot",
+      "state": "Disabled",
+      "grant": "RequireCompliantDevice",
+      "includeUsers": [
+        "u99999"
+      ],
+      "excludeUsers": [],
+      "includeApps": [
+        "app119"
+      ],
+      "excludeApps": [],
+      "clientApps": [],
+      "excludeCountries": [],
+      "minRisk": "None",
+      "appliesToAgents": false,
+      "appliesToUsers": true
+    },
+    {
+      "id": "ap-legacy",
+      "state": "Enabled",
+      "grant": "Block",
+      "includeUsers": [],
+      "excludeUsers": [
+        "group:break-glass"
+      ],
+      "includeApps": [],
+      "excludeApps": [],
+      "clientApps": [
+        "LegacyAuth"
+      ],
+      "excludeCountries": [],
+      "minRisk": "None",
+      "appliesToAgents": false,
+      "appliesToUsers": true
+    },
+    {
+      "id": "ap-mfa-app000",
+      "state": "Enabled",
+      "grant": "RequireMfa",
+      "includeUsers": [],
+      "excludeUsers": [
+        "group:break-glass"
+      ],
+      "includeApps": [
+        "app000"
+      ],
+      "excludeApps": [],
+      "clientApps": [],
+      "excludeCountries": [],
+      "minRisk": "None",
+      "appliesToAgents": false,
+      "appliesToUsers": true
+    },
+    {
+      "id": "ap-mfa-app006",
+      "state": "Enabled",
+      "grant": "RequireMfa",
+      "includeUsers": [],
+      "excludeUsers": [
+        "group:break-glass"
+      ],
+      "includeApps": [
+        "app006"
+      ],
+      "excludeApps": [],
+      "clientApps": [],
+      "excludeCountries": [],
+      "minRisk": "None",
+      "appliesToAgents": false,
+      "appliesToUsers": true
+    },
+    {
+      "id": "ap-mfa-app012",
+      "state": "Enabled",
+      "grant": "RequireMfa",
+      "includeUsers": [],
+      "excludeUsers": [
+        "group:break-glass"
+      ],
+      "includeApps": [
+        "app012"
+      ],
+      "excludeApps": [],
+      "clientApps": [],
+      "excludeCountries": [],
+      "minRisk": "None",
+      "appliesToAgents": false,
+      "appliesToUsers": true
+    },
+    {
+      "id": "ap-admin-mfa",
+      "state": "Enabled",
+      "grant": "RequireMfa",
+      "includeUsers": [
+        "group:admins"
+      ],
+      "excludeUsers": [
+        "group:break-glass"
+      ],
+      "includeApps": [],
+      "excludeApps": [],
+      "clientApps": [],
+      "excludeCountries": [],
+      "minRisk": "None",
+      "appliesToAgents": false,
+      "appliesToUsers": true
+    },
+    {
+      "id": "ap-agents",
+      "state": "Enabled",
+      "grant": "Block",
+      "includeUsers": [],
+      "excludeUsers": [],
+      "includeApps": [],
+      "excludeApps": [],
+      "clientApps": [],
+      "excludeCountries": [],
+      "minRisk": "Medium",
+      "appliesToAgents": true,
+      "appliesToUsers": false
+    }
+  ],
+  "analyzerFindings": [
+    "BroadExclusion:p-sensitive-mfa"
+  ]
+}

@@ -17,3 +17,11 @@ jobs:
         run: |
           dotnet run -c Release --project tests -- eval2 > /dev/null
           python3 -c "import json;j=json.load(open('tests/risk-results.json'));o=j['policyOutcomeByKind'];m=j['languageModelChecks'];t=o['takeover'];print(f\"::notice title=Risk and model::takeovers allowed without a check {t['allowedNoCheck']}, travelers blocked by risk {o['traveler']['blockedByRisk']}, unsafe model suggestions rejected {m['unsafeRejected']}/{m['unsafeSuggestions']}\")"
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Automated reasoning prover (Z3)
+        run: |
+          pip install z3-solver pytest
+          dotnet run -c Release --project tests -- export ../verify/cases
+          cd verify && python3 -m pytest -q && python3 verify.py | tee proofs.txt
+          echo "::notice title=Prover::$(grep -c 'NOT PROVED' proofs.txt) failed rules across cases (expected 8: 6 planted, 1 fixed, 1 blind); $(grep 'subtle' proofs.txt)"

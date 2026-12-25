@@ -1,0 +1,231 @@
+{
+ "clean": {
+  "sampledFindings": [],
+  "proofs": {
+   "legacy sign-ins are always blocked (except emergency accounts)": {
+    "proved": true,
+    "counterexample": null,
+    "ms": 11.1
+   },
+   "emergency accounts are never blocked on a compliant device": {
+    "proved": true,
+    "counterexample": null,
+    "ms": 3.5
+   },
+   "admins always need MFA or are blocked": {
+    "proved": true,
+    "counterexample": null,
+    "ms": 1.4
+   },
+   "high-risk sign-ins by people are always blocked": {
+    "proved": true,
+    "counterexample": null,
+    "ms": 1.3
+   },
+   "sensitive apps always need MFA or are blocked": {
+    "proved": true,
+    "counterexample": null,
+    "ms": 1.2
+   },
+   "risky AI agent sign-ins are always blocked": {
+    "proved": true,
+    "counterexample": null,
+    "ms": 0.7
+   }
+  }
+ },
+ "planted": {
+  "sampledFindings": [
+   "LegacyAuthNotBlocked",
+   "SensitiveAppWithoutMfa:app000",
+   "SensitiveAppWithoutMfa:app006",
+   "SensitiveAppWithoutMfa:app012",
+   "AdminsWithoutMfa",
+   "HighRiskNotEnforced",
+   "BreakGlassNotExcluded:p-geo",
+   "BroadExclusion:p-sensitive-mfa",
+   "DuplicatePolicy:p-admin-mfa-copy",
+   "StaleReportOnly:p-pilot",
+   "AgentsUncovered"
+  ],
+  "proofs": {
+   "legacy sign-ins are always blocked (except emergency accounts)": {
+    "proved": false,
+    "counterexample": {
+     "principal": "a member of support",
+     "app": "app000",
+     "client": "LegacyAuth",
+     "country": "US",
+     "risk": "None",
+     "deviceCompliant": false
+    },
+    "ms": 9.6
+   },
+   "emergency accounts are never blocked on a compliant device": {
+    "proved": false,
+    "counterexample": {
+     "principal": "a member of admins,break-glass,hr",
+     "app": "app000",
+     "client": "Browser",
+     "country": "CA",
+     "risk": "None",
+     "deviceCompliant": true
+    },
+    "ms": 3.0
+   },
+   "admins always need MFA or are blocked": {
+    "proved": false,
+    "counterexample": {
+     "principal": "a member of admins,it-ops",
+     "app": "app091",
+     "client": "Browser",
+     "country": "US",
+     "risk": "None",
+     "deviceCompliant": false
+    },
+    "ms": 3.6
+   },
+   "high-risk sign-ins by people are always blocked": {
+    "proved": false,
+    "counterexample": {
+     "principal": "a member of support",
+     "app": "app000",
+     "client": "Browser",
+     "country": "US",
+     "risk": "High",
+     "deviceCompliant": false
+    },
+    "ms": 2.3
+   },
+   "sensitive apps always need MFA or are blocked": {
+    "proved": false,
+    "counterexample": {
+     "principal": "a member of support",
+     "app": "app000",
+     "client": "Browser",
+     "country": "US",
+     "risk": "None",
+     "deviceCompliant": false
+    },
+    "ms": 3.0
+   },
+   "risky AI agent sign-ins are always blocked": {
+    "proved": false,
+    "counterexample": {
+     "principal": "an AI agent",
+     "app": "app000",
+     "client": "Browser",
+     "country": "CA",
+     "risk": "Medium",
+     "deviceCompliant": false
+    },
+    "ms": 2.2
+   }
+  }
+ },
+ "fixed": {
+  "sampledFindings": [
+   "BroadExclusion:p-sensitive-mfa"
+  ],
+  "proofs": {
+   "legacy sign-ins are always blocked (except emergency accounts)": {
+    "proved": true,
+    "counterexample": null,
+    "ms": 1.2
+   },
+   "emergency accounts are never blocked on a compliant device": {
+    "proved": true,
+    "counterexample": null,
+    "ms": 1.5
+   },
+   "admins always need MFA or are blocked": {
+    "proved": true,
+    "counterexample": null,
+    "ms": 1.4
+   },
+   "high-risk sign-ins by people are always blocked": {
+    "proved": true,
+    "counterexample": null,
+    "ms": 1.4
+   },
+   "sensitive apps always need MFA or are blocked": {
+    "proved": false,
+    "counterexample": {
+     "principal": "a member of contractors,hr",
+     "app": "app090",
+     "client": "Browser",
+     "country": "US",
+     "risk": "None",
+     "deviceCompliant": false
+    },
+    "ms": 3.5
+   },
+   "risky AI agent sign-ins are always blocked": {
+    "proved": true,
+    "counterexample": null,
+    "ms": 0.5
+   }
+  }
+ },
+ "blind": {
+  "sampledFindings": [],
+  "proofs": {
+   "legacy sign-ins are always blocked (except emergency accounts)": {
+    "proved": false,
+    "counterexample": {
+     "principal": "a member of support",
+     "app": "app000",
+     "client": "LegacyAuth",
+     "country": "GB",
+     "risk": "None",
+     "deviceCompliant": false
+    },
+    "ms": 2.5
+   },
+   "emergency accounts are never blocked on a compliant device": {
+    "proved": true,
+    "counterexample": null,
+    "ms": 1.3
+   },
+   "admins always need MFA or are blocked": {
+    "proved": true,
+    "counterexample": null,
+    "ms": 1.4
+   },
+   "high-risk sign-ins by people are always blocked": {
+    "proved": true,
+    "counterexample": null,
+    "ms": 1.2
+   },
+   "sensitive apps always need MFA or are blocked": {
+    "proved": true,
+    "counterexample": null,
+    "ms": 1.5
+   },
+   "risky AI agent sign-ins are always blocked": {
+    "proved": true,
+    "counterexample": null,
+    "ms": 0.6
+   }
+  }
+ },
+ "change: optimizer-legacy-fix": {
+  "neverLooser": true,
+  "counterexample": null,
+  "sampledCheck": "accepted",
+  "ms": 1.4
+ },
+ "change: subtle-loosening": {
+  "neverLooser": false,
+  "counterexample": {
+   "principal": "a member of support",
+   "app": "app000",
+   "client": "Browser",
+   "country": "BR",
+   "risk": "High",
+   "deviceCompliant": false
+  },
+  "sampledCheck": "accepted",
+  "ms": 2.9
+ }
+}

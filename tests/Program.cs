@@ -9,6 +9,7 @@ if (args.Length > 0 && args[0] == "eval") { await Eval.Run(); return 0; }
 if (args.Length > 0 && args[0] == "risk") { RiskEval.Tune(); return 0; }
 if (args.Length > 0 && args[0] == "eval2") { await RiskEval.Report(); return 0; }
 if (args.Length > 0 && args[0] == "advise") return await Live.Advise();
+if (args.Length > 0 && args[0] == "export") { Export.Run(args.Length > 1 ? args[1] : "../verify/cases"); return 0; }
 var tests = typeof(T).GetMethods().Where(m => m.IsStatic && m.DeclaringType == typeof(T)).ToList();
 int failed = 0;
 foreach (var m in tests)
@@ -506,5 +507,74 @@ static class Live
         }
         Console.WriteLine($"\nClaude ({modelName}): {accepted} suggestions passed the checks, {rejected} were rejected, {fromModel} explanations kept.");
         return 0;
+    }
+}
+
+/// <summary>Writes policy sets and proposed changes as JSON for the Z3 prover in verify/.</summary>
+static class Export
+{
+    static readonly JsonSerializerOptions J = new(JsonSerializerDefaults.Web) { WriteIndented = true, Converters = { new System.Text.Json.Serialization.JsonStringEnumConverter() } };
+
+    static object P(Policy p) => new { id = p.Id, state = p.State, grant = p.Grant, includeUsers = p.IncludeUsers, excludeUsers = p.ExcludeUsers, includeApps = p.IncludeApps,
+        excludeApps = p.ExcludeApps, clientApps = p.ClientApps, excludeCountries = p.ExcludeCountries, minRisk = p.MinRisk, appliesToAgents = p.AppliesToAgents, appliesToUsers = p.AppliesToUsers };
+
+    static object Directory(Tenant t, IEnumerable<Policy> ps)
+    {
+        var referenced = ps.SelectMany(p => p.IncludeUsers.Concat(p.ExcludeUsers)).Where(x => !x.StartsWith("group:")).Distinct()
+            .Select(id => new { id, exists = t.Users.ContainsKey(id), groups = t.Users.TryGetValue(id, out var u) ? u.Groups.OrderBy(g => g).ToArray() : Array.Empty<string>() }).ToList();
+        var groupSets = t.Users.Values.Select(u => string.Join(",", u.Groups.OrderBy(g => g))).GroupBy(x => x)
+            .Select(g => new { groups = g.Key.Split(',', StringSplitOptions.RemoveEmptyEntries), count = g.Count() }).ToList();
+        var countries = t.SignIns.Select(s => s.Country).Concat(ps.SelectMany(p => p.ExcludeCountries)).Append("US").Distinct().OrderBy(c => c).Append("OTHER").ToList();
+        return new { referenced, groupSets, apps = t.Apps.Select(a => new { id = a.Id, sensitive = a.Sensitive }), countries };
+    }
+
+    public static void Run(string dir)
+    {
+        System.IO.Directory.CreateDirectory(dir);
+        var planted = Tenant.Generate(5000, 200_000, 7, plantGaps: true);
+        var clean = Tenant.Generate(5000, 200_000, 7, plantGaps: false);
+        var key = System.Security.Cryptography.RandomNumberGenerator.GetBytes(32);
+        var store = new PolicyStore(planted.Policies, key);
+        for (int round = 0; round < 3; round++)
+            foreach (var p in Optimizer.Propose(planted, store.Current).Where(p => p.Verdict != "NeedsReview"))
+                store.Apply(new("admin", false, new HashSet<string> { "Policy.Read" }), p, planted, store.Approve(p.Id, "admin"));
+        // A gap the sampled checks cannot see: legacy sign-ins are allowed when they come from Great Britain.
+        var blind = clean.Policies.Select(p => p.Id == "p-legacy" ? p with { ExcludeCountries = new HashSet<string> { "GB" } } : p).ToList();
+        var sets = new Dictionary<string, (Tenant T, IReadOnlyList<Policy> Ps)> { ["clean"] = (clean, clean.Policies), ["planted"] = (planted, planted.Policies), ["fixed"] = (planted, store.Current), ["blind"] = (clean, blind) };
+        foreach (var (name, (t, ps)) in sets)
+            File.WriteAllText(Path.Combine(dir, $"{name}.json"), JsonSerializer.Serialize(new { directory = Directory(t, ps), policies = ps.Select(P), analyzerFindings = Analyzer.Run(t, ps).Select(f => f.Key) }, J));
+
+        // Proposed changes: the optimizer's own legacy fix, and a subtle loosening the replay and probes cannot see
+        // (high-risk sign-ins from Brazil stop being blocked; no sign-in in the log comes from Brazil).
+        var legacy = Optimizer.Propose(planted, planted.Policies).First(p => p.Finding.Kind == "LegacyAuthNotBlocked");
+        var subtle = clean.Policies.Select(p => p.Id == "p-high-risk" ? p with { ExcludeCountries = new HashSet<string> { "BR" } } : p).ToList();
+        var fakeFinding = new Finding("HighRiskNotEnforced", "", "", 0);
+        var changes = new[]
+        {
+            new { name = "optimizer-legacy-fix", tenant = planted, before = planted.Policies, after = legacy.After, sampledCheck = Advisor.Check(planted, planted.Policies, legacy.After, legacy.Finding) ?? "accepted" },
+            new { name = "subtle-loosening", tenant = clean, before = clean.Policies, after = (IReadOnlyList<Policy>)subtle, sampledCheck = Advisor.Check(clean, clean.Policies, subtle, fakeFinding) ?? "accepted" },
+        };
+        foreach (var c in changes)
+            File.WriteAllText(Path.Combine(dir, $"change-{c.name}.json"), JsonSerializer.Serialize(new { directory = Directory(c.tenant, c.before.Concat(c.after)), before = c.before.Select(P), after = c.after.Select(P), c.sampledCheck }, J));
+        // Concrete sign-ins with the C# engine's decisions, so the prover's logic can be checked against the engine.
+        var r = new Random(11);
+        foreach (var (name, (t, ps)) in sets)
+        {
+            var e = new Engine(ps, t.Users);
+            var userIds = t.Users.Keys.ToArray();
+            var countries = t.SignIns.Select(x => x.Country).Distinct().Append("BR").ToArray();
+            var samples = Enumerable.Range(0, 3000).Select(_ =>
+            {
+                bool agent = r.NextDouble() < 0.15;
+                var who = agent ? t.Agents[r.Next(t.Agents.Count)] : r.NextDouble() < 0.05 ? userIds[r.Next(2)] : userIds[r.Next(userIds.Length)];
+                var s = new SignIn(who, agent, t.Apps[r.Next(t.Apps.Count)].Id, countries[r.Next(countries.Length)], r.NextDouble() < 0.5,
+                                   (ClientApp)r.Next(3), (Risk)r.Next(4), Tenant.Now);
+                var d = e.Evaluate(s);
+                return new { principal = s.Principal, groups = agent ? Array.Empty<string>() : t.Users[s.Principal].Groups.OrderBy(g => g).ToArray(), agent,
+                             app = s.AppId, client = s.Client, country = s.Country, risk = s.Risk, deviceCompliant = s.DeviceCompliant, blocked = d.Blocked, mfa = d.MfaRequired };
+            });
+            File.WriteAllText(Path.Combine(dir, $"samples-{name}.json"), JsonSerializer.Serialize(samples, J));
+        }
+        Console.WriteLine($"wrote {sets.Count} policy sets and {changes.Length} changes to {dir}");
     }
 }
