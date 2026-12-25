@@ -13,3 +13,7 @@ jobs:
         run: |
           dotnet run -c Release --project tests -- eval > /dev/null
           python3 -c "import json;j=json.load(open('tests/results.json'));a=j['analysis'];e=j['engine'];print(f\"::notice title=Evaluation::{a['found']} of {a['planted']} gaps found, {a['falsePositives']} false alarms, {e['decisionsPerSecondOneCore']} decisions/s, agent changed {j['agentAlone']['decisionsChangedByAgentAlone']} live decisions alone\")"
+      - name: Sign-in risk and language model checks
+        run: |
+          dotnet run -c Release --project tests -- eval2 > /dev/null
+          python3 -c "import json;j=json.load(open('tests/risk-results.json'));o=j['policyOutcomeByKind'];m=j['languageModelChecks'];t=o['takeover'];print(f\"::notice title=Risk and model::takeovers allowed without a check {t['allowedNoCheck']}, travelers blocked by risk {o['traveler']['blockedByRisk']}, unsafe model suggestions rejected {m['unsafeRejected']}/{m['unsafeSuggestions']}\")"

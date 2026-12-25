@@ -15,7 +15,15 @@ M = [m for m in [("Engine.cs", "case Grant.Block: block = true; break;", "case G
      ("Optimizer.cs", "var result = current.Where(p => !(old.ContainsKey(p.Id) && !now.ContainsKey(p.Id))).ToList();", "var result = after.ToList();"),
      ("Optimizer.cs", "if (Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(prev + e))) != h) return false;", ""),
      ("AgentRunner.cs", "if (d.Blocked) return store.RecordRefusal", "if (false) return store.RecordRefusal"),
-     ("Optimizer.cs", "if (!approved && Optimizer.WhatIf(t, Current, next).DecisionsChanged != 0)", "if (false)")]]
+     ("Optimizer.cs", "if (!approved && Optimizer.WhatIf(t, Current, next).DecisionsChanged != 0)", "if (false)"),
+     ("RiskScorer.cs", "> MaxKmPerHour) { points += ImpossibleTravelPoints;", "> MaxKmPerHour * 100) { points += ImpossibleTravelPoints;"),
+     ("RiskScorer.cs", "if (level != Risk.High)", "if (true)"),
+     ("RiskScorer.cs", "if (s.Device != \"\" && !h.Devices.Contains(s.Device))", "if (false)"),
+     ("Advisor.cs", "if (t.SignIns.Any(s => !Glass(s) && Looser(s))) return \"loosens protection for real sign-ins\";", ""),
+     ("Advisor.cs", "if (Analyzer.Run(t, after).Any(x => x.Key == f.Key)) return \"does not fix the finding\";", ""),
+     ("Advisor.cs", "                            return \"would lock out an emergency account\";", "                            { }"),
+     ("Advisor.cs", "&& NumbersAreKnown(text, f, current)", ""),
+]]
 import sys
 if len(sys.argv) > 1: M = [M[int(i)] for i in sys.argv[1:]]
 caught = 0

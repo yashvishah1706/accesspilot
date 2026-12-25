@@ -42,9 +42,10 @@ public static class Optimizer
         // and count any probe the change would newly block.
         foreach (var g in t.Users.Values.Where(u => u.IsBreakGlass))
             foreach (var c in new[] { "US", "GB" })
+                foreach (var client in new[] { ClientApp.Browser, ClientApp.LegacyAuth })
                 foreach (var app in t.Apps)
                 {
-                    var probe = new SignIn(g.Id, false, app.Id, c, true, ClientApp.Browser, Risk.None, Tenant.Now);
+                    var probe = new SignIn(g.Id, false, app.Id, c, true, client, Risk.None, Tenant.Now);
                     if (b.Evaluate(probe).Blocked && !a.Evaluate(probe).Blocked) glass++;
                 }
         return new(blocked, mfa, users.Count, glass, agents, changed);

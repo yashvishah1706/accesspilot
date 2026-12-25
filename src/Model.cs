@@ -10,7 +10,7 @@ public sealed record App(string Id, bool Sensitive);
 
 /// <summary>One sign-in attempt. Principal is a user id, or an agent id when IsAgent is set.</summary>
 public sealed record SignIn(string Principal, bool IsAgent, string AppId, string Country, bool DeviceCompliant,
-                            ClientApp Client, Risk Risk, DateTime Time);
+                            ClientApp Client, Risk Risk, DateTime Time, string Device = "");
 
 /// <summary>
 /// A Conditional Access style policy: every condition must match, then its grant applies.

@@ -1,0 +1,84 @@
+{
+  "riskLevelsByKind": {
+    "normal": {
+      "None": 195827,
+      "Low": 54,
+      "Medium": 25,
+      "High": 0
+    },
+    "takeover": {
+      "None": 0,
+      "Low": 0,
+      "Medium": 0,
+      "High": 598
+    },
+    "nearby-takeover": {
+      "None": 0,
+      "Low": 81,
+      "Medium": 2,
+      "High": 17
+    },
+    "quiet-takeover": {
+      "None": 49,
+      "Low": 1,
+      "Medium": 0,
+      "High": 0
+    },
+    "traveler": {
+      "None": 851,
+      "Low": 4,
+      "Medium": 0,
+      "High": 0
+    }
+  },
+  "policyOutcomeByKind": {
+    "normal": {
+      "blockedByRisk": 0,
+      "blockedAnyway": 4011,
+      "mfaByRisk": 20,
+      "mfaAnyway": 37980,
+      "allowedNoCheck": 153895
+    },
+    "takeover": {
+      "blockedByRisk": 429,
+      "blockedAnyway": 169,
+      "mfaByRisk": 0,
+      "mfaAnyway": 0,
+      "allowedNoCheck": 0
+    },
+    "nearby-takeover": {
+      "blockedByRisk": 16,
+      "blockedAnyway": 3,
+      "mfaByRisk": 63,
+      "mfaAnyway": 18,
+      "allowedNoCheck": 0
+    },
+    "quiet-takeover": {
+      "blockedByRisk": 0,
+      "blockedAnyway": 1,
+      "mfaByRisk": 0,
+      "mfaAnyway": 11,
+      "allowedNoCheck": 38
+    },
+    "traveler": {
+      "blockedByRisk": 0,
+      "blockedAnyway": 10,
+      "mfaByRisk": 0,
+      "mfaAnyway": 153,
+      "allowedNoCheck": 692
+    }
+  },
+  "scoresPerSecond": 2182032,
+  "languageModelChecks": {
+    "findings": 11,
+    "safeSuggestions": 11,
+    "safeAccepted": 11,
+    "unsafeSuggestions": 33,
+    "unsafeRejected": 33,
+    "rejectedWhy": {
+      "loosens protection for real sign-ins": 11,
+      "would lock out an emergency account": 11,
+      "does not fix the finding": 11
+    }
+  }
+}
