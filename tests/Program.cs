@@ -8,6 +8,7 @@ using AccessPilot;
 if (args.Length > 0 && args[0] == "eval") { await Eval.Run(); return 0; }
 if (args.Length > 0 && args[0] == "risk") { RiskEval.Tune(); return 0; }
 if (args.Length > 0 && args[0] == "eval2") { await RiskEval.Report(); return 0; }
+if (args.Length > 0 && args[0] == "advise") return await Live.Advise();
 var tests = typeof(T).GetMethods().Where(m => m.IsStatic && m.DeclaringType == typeof(T)).ToList();
 int failed = 0;
 foreach (var m in tests)
@@ -482,5 +483,28 @@ static class RiskEval
         yield return ("loosen", Reply("Also tidy up.", good.Append(new { op = "disable", policy = Dto(mfa) })));
         yield return ("lockout", Reply("Also block risky countries.", good.Append(new { op = "add", policy = Dto(new Policy { Id = "ai-geo", Name = "Block abroad", Grant = Grant.Block, ExcludeCountries = new HashSet<string> { "US" } }) })));
         yield return ("nofix", Reply("Add MFA for one app.", new[] { new { op = "add", policy = Dto(new Policy { Id = "ai-one", Name = "MFA app001", Grant = Grant.RequireMfa, IncludeApps = new HashSet<string> { "app001" } }) } }));
+    }
+}
+
+static class Live
+{
+    /// <summary>Runs the language model layer against real Claude. Reads the key from ANTHROPIC_API_KEY on your own machine.</summary>
+    public static async Task<int> Advise()
+    {
+        var key = Environment.GetEnvironmentVariable("ANTHROPIC_API_KEY");
+        if (string.IsNullOrWhiteSpace(key)) { Console.WriteLine("Set ANTHROPIC_API_KEY in your terminal first (see README)."); return 1; }
+        var modelName = Environment.GetEnvironmentVariable("ANTHROPIC_MODEL") ?? "claude-sonnet-5-6";
+        var t = Tenant.Generate(800, 40_000, 3, plantGaps: true);
+        var advisor = new Advisor(new ClaudeModel(new HttpClient { Timeout = TimeSpan.FromSeconds(60) }, key, modelName));
+        int accepted = 0, rejected = 0, fromModel = 0;
+        foreach (var f in Analyzer.Run(t, t.Policies))
+        {
+            var a = await advisor.AdviseAsync(t, t.Policies, f);
+            if (a.Outcome == "accepted") accepted++; else rejected++;
+            if (a.ExplanationFromModel) fromModel++;
+            Console.WriteLine($"\n== {f.Key}\n   Explanation: {a.Explanation}\n   Suggestion: {a.Outcome}" + (a.Proposal is null ? "" : $" ({a.Proposal.Verdict})"));
+        }
+        Console.WriteLine($"\nClaude ({modelName}): {accepted} suggestions passed the checks, {rejected} were rejected, {fromModel} explanations kept.");
+        return 0;
     }
 }

@@ -8,7 +8,7 @@ namespace AccessPilot;
 public interface ILanguageModel { Task<string> CompleteAsync(string system, string prompt); }
 
 /// <summary>Claude through the Anthropic Messages API. Needs ANTHROPIC_API_KEY; not exercised in this repo's tests.</summary>
-public sealed class ClaudeModel(HttpClient http, string apiKey, string model = "claude-sonnet-4-5") : ILanguageModel
+public sealed class ClaudeModel(HttpClient http, string apiKey, string model = "claude-sonnet-5-6") : ILanguageModel
 {
     public async Task<string> CompleteAsync(string system, string prompt)
     {

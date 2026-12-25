@@ -29,4 +29,6 @@ dotnet run --project tests            # 27 tests
 dotnet run -c Release --project tests -- eval2  # risk and model checks, writes tests/risk-results.json
 dotnet run -c Release --project tests -- eval   # writes tests/results.json
 dotnet run --project src              # API on http://localhost:5000
+export ANTHROPIC_API_KEY=...          # your own key, kept in your terminal only
+dotnet run -c Release --project tests -- advise   # asks real Claude about each finding; every suggestion is still checked
 ```
